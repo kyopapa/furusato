@@ -132,7 +132,6 @@ const L={
   amazon:'https://amzn.to/4A5aV0c',                           // Amazonふるさと納税【PR】（Amazon公式）
   docomo:'https://dshopping-furusato.docomo.ne.jp/',          // dショッピング ふるさと納税（ドコモ公式。アフィリエイト申請中。承認後に紹介リンクへ差し替え、pr:true にする）
   satofull:'https://www.satofull.jp/',                        // さとふる（紹介リンクができたら差し替え）
-  furunavi:'https://furunavi.jp/',                            // ふるなび（紹介リンクができたら差し替え）
   choice:'https://www.furusato-tax.jp/',                      // ふるさとチョイス（紹介リンクができたら差し替え）
   au:'https://px.a8.net/svt/ejp?a8mat=4BGQGY+6VOD7E+54OC+5YJRM', // au PAY ふるさと納税【PR】（A8.net）
   line:'https://lin.ee/QfqkvSd',                              // 公式LINE（このツール専用URLを作ったら差し替え）
@@ -145,7 +144,6 @@ const S={
   amazon:{n:'Amazonふるさと納税',u:L.amazon,pr:true,p:['最短翌日に届く返礼品がある','いつものAmazonアカウントで申し込める']},
   docomo:{n:'dショッピング ふるさと納税',u:L.docomo,pr:false,p:['ドコモの公式サイト','d払いで支払える']},
   satofull:{n:'さとふる',u:L.satofull,pr:false,p:['早ければ1〜2週間で届く返礼品も','PayPayで支払える','マイページで発送予定や配送状況が見られる']},
-  furunavi:{n:'ふるなび',u:L.furunavi,pr:false,p:['決済サービス「ふるなびマネー」のキャンペーンがある','内容は時期で変わるので確認を']},
   choice:{n:'ふるさとチョイス',u:L.choice,pr:false,p:['老舗の大手サイトで、自治体の情報や寄付の使い道から選びやすい']},
   au:{n:'au PAY ふるさと納税',u:L.au,pr:true,p:['auかんたん決済で、スマホ代とまとめて払える','Pontaポイントが使える']}
 };
@@ -223,11 +221,11 @@ function pick(){
   let main,others,why,gold=false;
   if(w==='kaden'){
     main='prem';why='家電・電化製品の返礼品が豊富なので、探しやすいです。';
-    others=uniq([fav,'furunavi','rakuten'],main);
+    others=uniq([fav,'rakuten','amazon'],main);
   }else if(w==='keep'){
     main='prem';gold=big;
     why=big?'純金の返礼品があり、上限が大きい方の「形に残るもの」選びに向いています。':'家電など、長く使えるものを探しやすいです。';
-    others=uniq([fav,'furunavi','rakuten'],main);
+    others=uniq([fav,'rakuten','amazon'],main);
   }else if(w==='fast'){
     main=fav==='amazon'?'amazon':'satofull';
     why=main==='amazon'?'最短翌日に届く返礼品があり、いつものアカウントですぐ申し込めます。':'早ければ1〜2週間で届く返礼品があり、配送状況も確認できます。';
